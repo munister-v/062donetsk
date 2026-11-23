@@ -2,7 +2,6 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://062.dn.ua/</loc></url>
   <url><loc>https://062.dn.ua/search/</loc></url>
-  <url><loc>https://062.dn.ua/book.html</loc></url>
   <url><loc>https://062.dn.ua/portal/</loc></url>
   <url><loc>https://062.dn.ua/halls/stare-misto/</loc></url>
   <url><loc>https://062.dn.ua/halls/vulytsi/</loc></url>
@@ -15,6 +14,7 @@
   <url><loc>https://062.dn.ua/halls/viina/</loc></url>
   <url><loc>https://062.dn.ua/exhibitions/nich/</loc></url>
   <url><loc>https://062.dn.ua/exhibitions/voda-i-sad/</loc></url>
+  <url><loc>https://062.dn.ua/exhibitions/mozaiky/</loc></url>
   <url><loc>https://062.dn.ua/exhibitions/doroha/</loc></url>
   <url><loc>https://062.dn.ua/exhibitions/vid-chytachiv/</loc></url>
   <url><loc>https://062.dn.ua/works/commons-13-l-hospital-a-l-houillere-de-rykofka-62fb01-jpg/</loc></url>
@@ -46,6 +46,7 @@
   <url><loc>https://062.dn.ua/works/readers-20260831-135354-97888f-01-jpg/</loc></url>
   <url><loc>https://062.dn.ua/works/readers-20260831-140928-a008dc-01-jpg/</loc></url>
   <url><loc>https://062.dn.ua/works/readers-20260902-145904-66d0a2-01-jpg/</loc></url>
+  <url><loc>https://062.dn.ua/works/readers-20261117-110041-a2ef73-01-jpg/</loc></url>
   <url><loc>https://062.dn.ua/works/before2014-photo-2026-02-09-14-52-34-jpg/</loc></url>
   <url><loc>https://062.dn.ua/works/before2014-photo-2026-02-09-15-40-03-jpg/</loc></url>
   <url><loc>https://062.dn.ua/works/before2014-photo-2026-02-09-15-51-01-jpg/</loc></url>
@@ -211,6 +212,27 @@
   <url><loc>https://062.dn.ua/works/readers-20260909-094900-0da6b1-01-jpg/</loc></url>
   <url><loc>https://062.dn.ua/works/readers-20260909-094900-0da6b1-02-jpg/</loc></url>
   <url><loc>https://062.dn.ua/works/readers-20260909-094900-0da6b1-03-jpg/</loc></url>
+  <url><loc>https://062.dn.ua/works/readers-20261117-175712-8db5fe-01-jpg/</loc></url>
+  <url><loc>https://062.dn.ua/works/readers-20261117-175712-8db5fe-02-jpg/</loc></url>
+  <url><loc>https://062.dn.ua/works/readers-20261117-175712-8db5fe-03-jpg/</loc></url>
+  <url><loc>https://062.dn.ua/works/readers-20261117-175712-8db5fe-04-jpg/</loc></url>
+  <url><loc>https://062.dn.ua/works/readers-20261117-175712-8db5fe-05-jpg/</loc></url>
+  <url><loc>https://062.dn.ua/works/readers-20261118-171258-b34304-08-jpg/</loc></url>
+  <url><loc>https://062.dn.ua/works/readers-20261118-171258-b34304-09-jpg/</loc></url>
+  <url><loc>https://062.dn.ua/works/readers-20261118-171258-b34304-10-jpg/</loc></url>
+  <url><loc>https://062.dn.ua/works/readers-20261118-171629-c3ac00-02-jpg/</loc></url>
+  <url><loc>https://062.dn.ua/works/readers-20261118-171629-c3ac00-03-jpg/</loc></url>
+  <url><loc>https://062.dn.ua/works/readers-20261118-171629-c3ac00-05-jpg/</loc></url>
+  <url><loc>https://062.dn.ua/works/readers-20261118-171629-c3ac00-06-jpg/</loc></url>
+  <url><loc>https://062.dn.ua/works/readers-20261118-171629-c3ac00-07-jpg/</loc></url>
+  <url><loc>https://062.dn.ua/works/readers-20261118-171629-c3ac00-08-jpg/</loc></url>
+  <url><loc>https://062.dn.ua/works/readers-20261118-171828-b04ba3-01-jpg/</loc></url>
+  <url><loc>https://062.dn.ua/works/readers-20261118-171828-b04ba3-03-jpg/</loc></url>
+  <url><loc>https://062.dn.ua/works/readers-20261118-171828-b04ba3-05-jpg/</loc></url>
+  <url><loc>https://062.dn.ua/works/readers-20261118-171828-b04ba3-06-jpg/</loc></url>
+  <url><loc>https://062.dn.ua/works/readers-20261118-215206-408e87-02-jpg/</loc></url>
+  <url><loc>https://062.dn.ua/works/readers-20261118-215206-408e87-04-jpg/</loc></url>
+  <url><loc>https://062.dn.ua/works/readers-20261118-215206-408e87-09-jpg/</loc></url>
   <url><loc>https://062.dn.ua/works/transport-786502-jpg/</loc></url>
   <url><loc>https://062.dn.ua/works/commons-62nro-3-785e79-jpg/</loc></url>
   <url><loc>https://062.dn.ua/works/commons-donezk-schwerindustrie-rauchender-schornstein-9899f7-jpg/</loc></url>
@@ -244,6 +266,9 @@
   <url><loc>https://062.dn.ua/works/commons-tserkov-panoramio-8-c817be-jpg/</loc></url>
   <url><loc>https://062.dn.ua/works/commons-vyd-na-sobor-so-storony-lyverpulia-panoramio-4b3572-jpg/</loc></url>
   <url><loc>https://062.dn.ua/works/readers-20260909-071217-eaecc7-06-jpg/</loc></url>
+  <url><loc>https://062.dn.ua/works/readers-20261112-180025-f1850e-01-jpg/</loc></url>
+  <url><loc>https://062.dn.ua/works/readers-20261118-171258-b34304-07-jpg/</loc></url>
+  <url><loc>https://062.dn.ua/works/readers-20261118-215206-408e87-03-jpg/</loc></url>
   <url><loc>https://062.dn.ua/works/commons-2014-04-17mitynh-u-donetsku-01-774804-jpg/</loc></url>
   <url><loc>https://062.dn.ua/works/commons-2014-04-17mitynh-u-donetsku-02-2568a8-jpg/</loc></url>
   <url><loc>https://062.dn.ua/works/commons-2014-04-17mitynh-u-donetsku-03-23dc20-jpg/</loc></url>
@@ -330,6 +355,10 @@
   <url><loc>https://062.dn.ua/works/readers-20260917-182609-199da1-02-jpg/</loc></url>
   <url><loc>https://062.dn.ua/works/readers-20260917-182609-199da1-03-jpg/</loc></url>
   <url><loc>https://062.dn.ua/works/readers-20260917-182609-199da1-04-jpg/</loc></url>
+  <url><loc>https://062.dn.ua/works/readers-20261118-171258-b34304-01-jpg/</loc></url>
+  <url><loc>https://062.dn.ua/works/readers-20261118-171258-b34304-05-jpg/</loc></url>
+  <url><loc>https://062.dn.ua/works/readers-20261118-171828-b04ba3-02-jpg/</loc></url>
+  <url><loc>https://062.dn.ua/works/readers-20261118-215206-408e87-08-jpg/</loc></url>
   <url><loc>https://062.dn.ua/works/addon-01-1-jpg/</loc></url>
   <url><loc>https://062.dn.ua/works/addon-01-jpg/</loc></url>
   <url><loc>https://062.dn.ua/works/addon-03-3-jpg/</loc></url>
@@ -444,6 +473,19 @@
   <url><loc>https://062.dn.ua/works/readers-20260909-074024-ad1e0c-04-jpg/</loc></url>
   <url><loc>https://062.dn.ua/works/readers-20260909-074024-ad1e0c-05-jpg/</loc></url>
   <url><loc>https://062.dn.ua/works/readers-20260909-074024-ad1e0c-06-jpg/</loc></url>
+  <url><loc>https://062.dn.ua/works/readers-20261112-180025-f1850e-02-jpg/</loc></url>
+  <url><loc>https://062.dn.ua/works/readers-20261118-171258-b34304-02-jpg/</loc></url>
+  <url><loc>https://062.dn.ua/works/readers-20261118-171258-b34304-03-jpg/</loc></url>
+  <url><loc>https://062.dn.ua/works/readers-20261118-171258-b34304-04-jpg/</loc></url>
+  <url><loc>https://062.dn.ua/works/readers-20261118-171258-b34304-06-jpg/</loc></url>
+  <url><loc>https://062.dn.ua/works/readers-20261118-171629-c3ac00-01-jpg/</loc></url>
+  <url><loc>https://062.dn.ua/works/readers-20261118-171629-c3ac00-04-jpg/</loc></url>
+  <url><loc>https://062.dn.ua/works/readers-20261118-171828-b04ba3-04-jpg/</loc></url>
+  <url><loc>https://062.dn.ua/works/readers-20261118-215206-408e87-01-jpg/</loc></url>
+  <url><loc>https://062.dn.ua/works/readers-20261118-215206-408e87-05-jpg/</loc></url>
+  <url><loc>https://062.dn.ua/works/readers-20261118-215206-408e87-06-jpg/</loc></url>
+  <url><loc>https://062.dn.ua/works/readers-20261118-215206-408e87-07-jpg/</loc></url>
+  <url><loc>https://062.dn.ua/works/readers-20261118-215206-408e87-10-jpg/</loc></url>
   <url><loc>https://062.dn.ua/works/commons-2014-donbass-arena-14029136276-d9eaa2-jpg/</loc></url>
   <url><loc>https://062.dn.ua/works/commons-2014-donbass-arena-14049049292-7fdf04-jpg/</loc></url>
   <url><loc>https://062.dn.ua/works/commons-donetsk-donbass-arena-42-71dff4-jpg/</loc></url>

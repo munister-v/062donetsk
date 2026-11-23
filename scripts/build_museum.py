@@ -1006,6 +1006,8 @@ def clean_orphans():
     media_dir = os.path.join(ROOT, "media")
     for name in os.listdir(media_dir) if os.path.isdir(media_dir) else []:
         stem = re.sub(r"-(s|m)\.webp$", "", name)
+        if os.path.isdir(os.path.join(media_dir, name)):
+            continue  # media/book и подобные папки не нарезки
         if stem == name or stem not in ids:
             os.remove(os.path.join(media_dir, name)); gone_media += 1
     if gone_pages or gone_media:
