@@ -1,4 +1,4 @@
-/* Адмінка заявок на альбом. Пароль лишається лише у вкладці (sessionStorage),
+/* Адмінка заявок на альбом і календар. Пароль лишається лише у вкладці (sessionStorage),
    перевіряє його сервер при кожному запиті. */
 (function(){
   'use strict';
@@ -9,7 +9,9 @@
   }
   var ST = [['new', 'Нові'], ['contacted', 'Зв’язався'], ['paid', 'Оплачено'], ['shipped', 'Надіслано'], ['done', 'Завершено'], ['cancelled', 'Скасовано']];
   var STN = {}; ST.forEach(function(s){ STN[s[0]] = s[1]; });
-  var pw = '', orders = [], filter = 'all';
+  var CAL = { a5: 'Настільний A5', euro: 'Настільний «Євро»', wv: 'Настінний A4, вертикальний', wh: 'Настінний A4, горизонтальний' };
+  var PROD = [['all', 'Усе'], ['calendar', 'Календар'], ['book', 'Альбом']];
+  var pw = '', orders = [], filter = 'all', prod = 'all';
 
   var $ = function(id){ return document.getElementById(id); };
   var login = $('login'), panel = $('panel'), list = $('list'), chips = $('chips'), msg = $('msg');
@@ -37,8 +39,16 @@
   }
   function msgrLink(o){
     var n = o.phone.replace(/\D/g, '');
+    if (o.messenger === 'telegram') return o.tg_user ? 'https://t.me/' + encodeURIComponent(o.tg_user) : 'https://t.me/+' + n;
     return o.messenger === 'viber' ? 'viber://chat?number=%2B' + n : 'https://wa.me/' + n;
   }
+  function msgrName(o){ return { viber: 'Viber', whatsapp: 'WhatsApp', telegram: 'Telegram' }[o.messenger] || o.messenger; }
+  function items(o){
+    if (o.product !== 'calendar') return 'Фотоальбом × ' + o.qty;
+    var j = {}; try { j = JSON.parse(o.items || '{}'); } catch (e) {}
+    return Object.keys(j).map(function(k){ return (CAL[k] || k) + ' × ' + j[k]; }).join('\n');
+  }
+  function inProd(o){ return prod === 'all' || (o.product || 'book') === prod; }
   function el(tag, cls, text){
     var e = document.createElement(tag);
     if (cls) e.className = cls;
@@ -51,9 +61,18 @@
 
   function renderChips(){
     chips.innerHTML = '';
+    PROD.forEach(function(p){
+      var b = el('button', 'ba-chip', p[1]);
+      b.type = 'button'; b.setAttribute('aria-pressed', prod === p[0] ? 'true' : 'false');
+      b.appendChild(el('b', null, String(orders.filter(function(o){ return p[0] === 'all' || (o.product || 'book') === p[0]; }).length)));
+      b.addEventListener('click', function(){ prod = p[0]; render(); });
+      chips.appendChild(b);
+    });
+    chips.appendChild(el('span', 'ba-spacer'));
+    var mine = orders.filter(inProd);
     var all = [['all', 'Усі']].concat(ST);
     all.forEach(function(s){
-      var n = s[0] === 'all' ? orders.length : orders.filter(function(o){ return o.status === s[0]; }).length;
+      var n = s[0] === 'all' ? mine.length : mine.filter(function(o){ return o.status === s[0]; }).length;
       var b = el('button', 'ba-chip', s[1]);
       b.type = 'button'; b.setAttribute('aria-pressed', filter === s[0] ? 'true' : 'false');
       b.appendChild(el('b', null, String(n)));
@@ -71,10 +90,11 @@
 
     var g = el('div', 'ba-grid');
     g.appendChild(field('Телефон', o.phone));
-    g.appendChild(field('Месенджер', o.messenger === 'viber' ? 'Viber' : 'WhatsApp'));
-    g.appendChild(field('Кількість', String(o.qty)));
+    g.appendChild(field('Месенджер', msgrName(o) + (o.tg_user ? ' @' + o.tg_user : '')));
+    var it = field('Що', items(o)); it.style.whiteSpace = 'pre-line'; g.appendChild(it);
+    g.appendChild(field('Сума', (o.total || 0) + ' грн'));
     g.appendChild(field('Доставка', o.place));
-    g.appendChild(field('Мова сторінки', o.lang));
+    g.appendChild(field('Звідки', o.source === 'telegram' ? 'Telegram-бот' : 'сайт'));
     c.appendChild(g);
     if (o.note){ c.appendChild(el('p', 'ba-note', o.note)); }
 
@@ -114,7 +134,7 @@
   function render(){
     renderChips();
     list.innerHTML = '';
-    var shown = orders.filter(function(o){ return filter === 'all' || o.status === filter; });
+    var shown = orders.filter(function(o){ return inProd(o) && (filter === 'all' || o.status === filter); });
     if (!shown.length){ list.appendChild(el('p', 'ba-empty', orders.length ? 'У цьому статусі заявок немає.' : 'Заявок поки немає.')); return; }
     shown.forEach(function(o){ list.appendChild(card(o)); });
   }
@@ -149,10 +169,10 @@
   $('logout').addEventListener('click', function(){ set('book-pw', null); pw = ''; orders = []; panel.hidden = true; login.hidden = false; $('login-msg').textContent = ''; });
   $('csv').addEventListener('click', function(){
     function q(v){ v = String(v == null ? '' : v); if (/^[=+\-@\t\r]/.test(v)) v = "'" + v; return '"' + v.replace(/"/g, '""') + '"'; }
-    var rows = [['id', 'дата', 'ім’я', 'телефон', 'месенджер', 'кількість', 'куди', 'коментар', 'статус', 'нотатка']];
-    orders.forEach(function(o){ rows.push([o.id, new Date(o.created_at * 1000).toISOString(), o.name, o.phone, o.messenger, o.qty, o.place, o.note, STN[o.status] || o.status, o.admin_note]); });
+    var rows = [['id', 'код', 'дата', 'товар', 'що', 'сума', 'ім’я', 'телефон', 'месенджер', 'кількість', 'куди', 'коментар', 'звідки', 'статус', 'нотатка']];
+    orders.filter(inProd).forEach(function(o){ rows.push([o.id, o.code, new Date(o.created_at * 1000).toISOString(), o.product === 'calendar' ? 'календар' : 'альбом', items(o).replace(/\n/g, '; '), o.total, o.name, o.phone, o.messenger, o.qty, o.place, o.note, o.source === 'telegram' ? 'бот' : 'сайт', STN[o.status] || o.status, o.admin_note]); });
     var blob = new Blob(['﻿' + rows.map(function(r){ return r.map(q).join(','); }).join('\r\n')], { type: 'text/csv;charset=utf-8' });
-    var a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'book-orders.csv';
+    var a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = prod === 'calendar' ? 'calendar-orders.csv' : 'orders.csv';
     document.body.appendChild(a); a.click(); setTimeout(function(){ URL.revokeObjectURL(a.href); a.remove(); }, 500);
   });
 

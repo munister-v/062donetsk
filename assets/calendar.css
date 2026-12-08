@@ -1,0 +1,66 @@
+/* Сторінка календаря (calendar.html). Поверх museum.css і book.css: ті самі змінні й форма. */
+.cl .hero-title .cl-year{display:block;margin-top:.12em;color:var(--accent);font-variant-numeric:lining-nums}
+.cl-tg{margin:var(--s4) 0 0;font-size:var(--t-md)}
+.cl-tg a,.cl-tg-box a,.cl-also a{color:var(--ink);text-underline-offset:3px}
+
+/* ── формати ─────────────────────────────────────────── */
+.cl-cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(32px,4vw,64px) clamp(24px,3vw,48px)}
+.cl-card{display:grid;gap:var(--s4);align-content:start;scroll-margin-top:var(--s6)}
+.cl-shot{display:flex;align-items:center;justify-content:center;width:100%;aspect-ratio:4/3;background:var(--tint);cursor:zoom-in;
+  padding:clamp(16px,3vw,36px);overflow:hidden}
+.cl-shot img{display:block;max-width:100%;max-height:100%;width:auto;height:auto;
+  box-shadow:0 1px 0 rgba(18,18,18,.06),0 18px 36px -22px rgba(18,18,18,.55);transition:transform .5s var(--ease)}
+@media (hover:hover){.cl-shot:hover img{transform:scale(1.03)}}
+.cl-shot:focus-visible{outline:1px solid var(--ink);outline-offset:3px}
+.cl-body h3{margin:0;font-family:var(--serif);font-weight:400;font-size:var(--t-xl);line-height:1.15}
+.cl-body p{margin:var(--s2) 0 0;color:var(--soft);line-height:1.5;max-width:46ch}
+.cl-body .cl-size{margin-top:var(--s1);color:var(--secondary);font-size:var(--t-sm);font-variant-numeric:lining-nums}
+.cl-body .cl-price{margin-top:var(--s3);color:var(--ink);font-size:var(--t-md)}
+.cl-body .cl-price b{font-family:var(--serif);font-weight:400;font-size:var(--t-xl);font-variant-numeric:lining-nums}
+.cl-acts{display:flex;gap:var(--s2);flex-wrap:wrap;margin-top:var(--s4)}
+.cl-acts .pill{cursor:pointer;padding:var(--s3) var(--s5);font-size:var(--t-md);min-height:46px}
+.cl-acts .pill[data-added=true]{background:var(--accent);border-color:var(--accent)}
+
+/* ── усередині: вкладки й сторінки ───────────────────── */
+.cl-tabs{display:flex;gap:var(--s2);flex-wrap:wrap;margin-bottom:var(--s5)}
+.cl-tabs button{min-height:44px;padding:0 var(--s4);border:1px solid #949089;border-radius:40px;font-size:var(--t-sm);
+  transition:background .16s var(--ease),color .16s var(--ease),border-color .16s var(--ease)}
+.cl-tabs button[aria-selected=true]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.cl-tabs button:focus-visible{outline:1px solid var(--ink);outline-offset:3px}
+.cl-pages{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--s4) var(--s3);padding-bottom:var(--s2)}
+.cl-pages.cl-p{grid-template-columns:repeat(5,minmax(0,1fr))}
+.cl-pages button{display:grid;gap:var(--s2);text-align:left;cursor:zoom-in}
+.cl-pages img{display:block;width:100%;height:auto;background:var(--tint);
+  box-shadow:0 1px 0 rgba(18,18,18,.06),0 12px 26px -20px rgba(18,18,18,.5);transition:transform .4s var(--ease)}
+@media (hover:hover){.cl-pages button:hover img{transform:translateY(-2px)}}
+.cl-pages span{font-size:var(--t-xs);letter-spacing:.1em;text-transform:uppercase;color:var(--secondary)}
+.cl-pages button:focus-visible{outline:1px solid var(--ink);outline-offset:3px}
+.cl-also{margin-top:var(--s5);color:var(--soft)}
+
+/* ── форма: кількість по форматах ────────────────────── */
+.cl-items{display:grid;gap:0}
+.cl-row{display:flex;align-items:center;justify-content:space-between;gap:var(--s4);padding:var(--s3) 0;border-top:1px solid var(--hair)}
+.cl-row:last-of-type{border-bottom:1px solid var(--hair)}
+.cl-row[data-on=true] .cl-row-t{color:var(--ink)}
+.cl-row-t{font-size:var(--t-md);color:var(--soft);line-height:1.3}
+.cl-row-t small{display:block;margin-top:2px;font-size:var(--t-sm);color:var(--secondary);font-variant-numeric:lining-nums}
+.cl-step{display:inline-flex;align-items:center;flex:none;border:1px solid #949089;border-radius:40px}
+.cl-step button{width:44px;height:44px;font-size:20px;line-height:1;border-radius:50%}
+.cl-step button:hover{background:var(--tint)}
+.cl-step button:focus-visible{outline:1px solid var(--ink);outline-offset:1px}
+.bk-form .cl-step input{width:3.2em;min-height:44px;border:0;padding:0;text-align:center;font:inherit;font-size:17px;background:none;
+  color:var(--ink);-moz-appearance:textfield;appearance:textfield}
+.cl-step input::-webkit-outer-spin-button,.cl-step input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+.cl-step input:focus{outline:1px solid var(--ink);outline-offset:-2px;border-radius:3px}
+.cl-items[aria-invalid=true] .cl-step{border-color:var(--accent)}
+.cl-total{margin:var(--s3) 0 0;font-size:var(--t-lg);color:var(--ink);font-variant-numeric:lining-nums}
+
+@media (max-width:1100px){.cl-pages.cl-p{grid-template-columns:repeat(4,minmax(0,1fr))}.cl-pages{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:900px){
+  .cl-cards{grid-template-columns:1fr}
+  .cl-pages,.cl-pages.cl-p{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .cl-tabs{flex-wrap:nowrap;overflow-x:auto;margin-inline:calc(-1 * var(--s5));padding:0 var(--s5) var(--s1);scrollbar-width:none}
+  .cl-tabs button{flex:none}
+}
+@media (max-width:420px){.cl-row{gap:var(--s3)}.bk-form .cl-step input{width:2.4em}}
+@media (prefers-reduced-motion:reduce){.cl-shot img,.cl-pages img{transition:none}}
