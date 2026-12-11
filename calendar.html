@@ -23,11 +23,14 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="https://062.dn.ua/calendar">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Product","name":"Календар «Донецьку, я люблю тебе» 2027","image":"https://062.dn.ua/og/calendar.jpg","url":"https://062.dn.ua/calendar","brand":{"@type":"Organization","name":"062.dn.ua"},"offers":{"@type":"AggregateOffer","priceCurrency":"UAH","lowPrice":"320","highPrice":"320","offerCount":"2"}}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cousine&family=Nunito:wght@300;400;600&display=swap">
 <link rel="stylesheet" href="/assets/museum.css?v=1789032388">
 <link rel="stylesheet" href="/assets/book.css?v=8">
-<link rel="stylesheet" href="/assets/calendar.css?v=2">
+<link rel="stylesheet" href="/assets/calendar.css?v=3">
 </head>
-<body class="bk cl">
+<body class="bk cl ep">
 <a class="skip" href="#order">До замовлення</a>
 <script>
 /* Знімки не віддаються правою кнопкою й перетягуванням: це лише від
@@ -38,40 +41,45 @@
 })();
 </script>
 <div class="stage">
-  <div class="lines" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
-  <header class="row header">
-    <div class="inA">
-      <a class="brandbox" href="/" style="text-decoration:none;color:inherit"><img class="mark" src="/assets/gerb.png" alt="" width="192" height="192" decoding="async"><span class="wordmark">Музей фотографії Донецька</span></a>
-    </div>
-    <div class="inC micro topnav">
-      <a href="#formats">Формати</a>
-      <a href="#order">Замовити</a>
-    </div>
+  <header class="ep-bar">
+    <a class="ep-logo" href="/" aria-label="062.dn.ua, головна">062.DN.UA</a>
+    <nav class="ep-nav" aria-label="Розділи сторінки">
+      <a href="#formats">формати</a>
+      <a href="#inside">усередині</a>
+      <a href="#edition">видання</a>
+      <a href="#order">замовити</a>
+    </nav>
   </header>
 
   <main id="main">
-  <section class="row bk-hero" id="top">
-    <div class="inA"><span class="bk-eyebrow">Настільний календар 2027</span></div>
-    <div class="inB">
+  <section class="ep-hero" id="top">
+    <div class="ep-wrap ep-head">
+      <div>
+        <span class="ep-kicker">062.dn.ua / календар 2027</span>
+        <h1 class="ep-title">Донецьку, я&nbsp;люблю тебе</h1>
+      </div>
+      <p class="ep-lead">Настільний календар-будиночок у двох розмірах. Знімок Донецька на кожен місяць.</p>
+    </div>
+    <div class="ep-wrap">
       <div class="cl-desk" id="desk">
         <div class="cl-stage">
-          <img id="desk-a" class="on" src="/media/calendar/mock/pair-01.webp" width="1200" height="1200" alt="Настільні календарі A5 і «Євро», обкладинка" fetchpriority="high" decoding="async">
-          <img id="desk-b" width="1200" height="1200" alt="" aria-hidden="true" decoding="async">
+          <picture><source media="(max-width:699px)" srcset="/media/calendar/mock/pair-01.webp"><img id="desk-a" class="on" src="/media/calendar/mock/wide-01.webp" width="1800" height="900" alt="Настільні календарі A5 і «Євро», обкладинка" fetchpriority="high" decoding="async"></picture>
+          <img id="desk-b" width="1800" height="900" alt="" aria-hidden="true" decoding="async">
         </div>
         <div class="cl-desk-ctl">
-          <button type="button" class="cl-arr" id="desk-pv" aria-label="Попередній місяць">←</button>
-          <p class="cl-desk-cap" id="desk-cap" aria-live="polite">Обкладинка</p>
-          <button type="button" class="cl-arr" id="desk-nx" aria-label="Наступний місяць">→</button>
+          <p class="cl-desk-cap"><span class="ep-kicker">Сторінка</span> <span id="desk-cap" aria-live="polite">Обкладинка</span></p>
+          <div class="cl-desk-arrows">
+            <button type="button" class="cl-arr" id="desk-pv" aria-label="Попередній місяць">←</button>
+            <button type="button" class="cl-arr" id="desk-nx" aria-label="Наступний місяць">→</button>
+          </div>
         </div>
       </div>
     </div>
-    <div class="inC">
-      <h1 class="hero-title">Донецьку,<br>я люблю тебе<span class="cl-year">2027</span></h1>
-      <p class="hero-lead">Настільний календар-будиночок у двох розмірах. Знімок Донецька на кожен місяць.</p>
-      <p class="cl-hero-price"><b data-price="a5">320</b> грн</p>
-      <div class="hero-cta">
-        <a class="pill" href="#order">Замовити</a>
-        <a class="pill pill-ghost" href="#formats">Формати</a>
+    <div class="ep-wrap ep-buy">
+      <p class="ep-price"><b data-price="a5">320</b> грн <span>A5 або «Євро», за собівартістю</span></p>
+      <div class="ep-acts">
+        <a class="ep-pill ep-pill-dark" href="#order">Замовити <span aria-hidden="true">↗</span></a>
+        <a class="ep-pill" href="#inside">Усі сторінки <span aria-hidden="true">↗</span></a>
       </div>
       <p class="cl-tg" data-tg hidden><a href="#" data-tg-link>Замовити в Telegram</a></p>
     </div>
@@ -94,26 +102,28 @@
       <article class="cl-card" id="f-a5" data-key="a5">
         <button type="button" class="cl-shot cl-mock" data-open="a5" aria-label="Гортати сторінки: Настільний A5"><img src="/media/calendar/mock/a5-08.webp" width="1200" height="900" loading="lazy" decoding="async" alt="Настільний A5 на столі"></button>
         <div class="cl-body">
+          <span class="ep-kicker">Формат 01</span>
           <h3>Настільний A5</h3>
           <p class="cl-size">210 × 148 мм</p>
           <p>7 двосторонніх аркушів на основі-будиночку. Знімок на кожен місяць, вихідні й свята червоним.</p>
           <p class="cl-price"><b data-price="a5">320</b> грн</p>
           <div class="cl-acts">
-            <button type="button" class="pill" data-add="a5">Додати до замовлення</button>
-            <button type="button" class="pill pill-ghost" data-open="a5">Гортати</button>
+            <button type="button" class="pill ep-pill ep-pill-dark" data-add="a5">Додати до замовлення</button>
+            <button type="button" class="pill pill-ghost ep-pill" data-open="a5">Гортати <span aria-hidden="true">↗</span></button>
           </div>
         </div>
       </article>
       <article class="cl-card" id="f-euro" data-key="euro">
         <button type="button" class="cl-shot cl-mock" data-open="euro" aria-label="Гортати сторінки: Настільний «Євро»"><img src="/media/calendar/mock/euro-08.webp" width="1200" height="900" loading="lazy" decoding="async" alt="Настільний «Євро» на столі"></button>
         <div class="cl-body">
+          <span class="ep-kicker">Формат 02</span>
           <h3>Настільний «Євро»</h3>
           <p class="cl-size">210 × 100 мм</p>
           <p>Вузький: 7 двосторонніх аркушів на основі-будиночку. Знімок на кожен місяць.</p>
           <p class="cl-price"><b data-price="euro">320</b> грн</p>
           <div class="cl-acts">
-            <button type="button" class="pill" data-add="euro">Додати до замовлення</button>
-            <button type="button" class="pill pill-ghost" data-open="euro">Гортати</button>
+            <button type="button" class="pill ep-pill ep-pill-dark" data-add="euro">Додати до замовлення</button>
+            <button type="button" class="pill pill-ghost ep-pill" data-open="euro">Гортати <span aria-hidden="true">↗</span></button>
           </div>
         </div>
       </article>
@@ -312,6 +322,6 @@
     </div>
   </div>
 </footer>
-<script src="/assets/calendar.js?v=2" defer></script>
+<script src="/assets/calendar.js?v=3" defer></script>
 </body>
 </html>

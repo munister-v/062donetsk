@@ -164,7 +164,7 @@
   });
 
   /* ── плаваюча кнопка (телефон) ─────────────────────── */
-  var hero = document.querySelector('.hero-cta'), orderSec = $('order');
+  var hero = document.querySelector('.ep-acts, .hero-cta'), orderSec = $('order');
   if ('IntersectionObserver' in window){
     var heroOut = false, orderIn = false;
     var upd = function(){ sticky.dataset.show = (heroOut && !orderIn) ? 'true' : 'false'; };
@@ -247,7 +247,11 @@
     var labels = $$('#pan-a5 button').slice(0, 13).map(function(b){ return b.dataset.l; });
     var n = labels.length, page = 0, busy = false, timer = 0, seen = false;
     var auto = !(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
-    function file(i){ return '/media/calendar/mock/pair-' + (i < 9 ? '0' : '') + (i + 1) + '.webp'; }
+    /* на телефоні квадратні кадри, на ширшому екрані широкі; перший кадр обирає <picture> */
+    var kind = window.matchMedia && matchMedia('(max-width:699px)').matches ? 'pair' : 'wide';
+    var pic = A.parentNode;
+    if (pic.tagName === 'PICTURE'){ var cur = A.currentSrc || A.src; pic.parentNode.insertBefore(A, pic); pic.parentNode.removeChild(pic); A.src = cur; }
+    function file(i){ return '/media/calendar/mock/' + kind + '-' + (i < 9 ? '0' : '') + (i + 1) + '.webp'; }
     function show(i){
       var next = (i + n) % n;
       if (busy || next === page) return;
