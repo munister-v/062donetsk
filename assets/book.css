@@ -170,8 +170,9 @@ body.bk-lock{overflow:hidden}
   .bk-lb .pv,.bk-lb .nx{top:auto;bottom:calc(64px + env(safe-area-inset-bottom));margin-top:0}
   .bk-sticky{position:fixed;left:var(--s4);right:var(--s4);bottom:calc(var(--s4) + env(safe-area-inset-bottom));z-index:40;display:block;text-align:center;
     padding:var(--s3) var(--s5);font-size:var(--t-md);box-shadow:0 10px 30px -10px rgba(18,18,18,.6);
-    transform:translateY(160%);transition:transform .3s var(--ease)}
-  .bk-sticky[data-show=true]{transform:none}
+    transform:translateY(calc(100% + var(--s4) + env(safe-area-inset-bottom) + 24px));visibility:hidden;
+    transition:transform .3s var(--ease),visibility 0s linear .3s}
+  .bk-sticky[data-show=true]{transform:none;visibility:visible;transition:transform .3s var(--ease)}
 }
 @media (max-width:560px){
   .bk-halls{grid-template-columns:1fr}
