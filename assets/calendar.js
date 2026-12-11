@@ -239,4 +239,45 @@
       .catch(function(){ go.disabled = false; say(T.e_fail, true); });
   });
   sync();
+
+  /* ── перший екран: обидва календарі на столі, гортаємо місяці ── */
+  (function(){
+    var desk = $('desk'); if (!desk) return;
+    var A = $('desk-a'), B = $('desk-b'), cap = $('desk-cap');
+    var labels = $$('#pan-a5 button').slice(0, 13).map(function(b){ return b.dataset.l; });
+    var n = labels.length, page = 0, busy = false, timer = 0, seen = false;
+    var auto = !(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
+    function file(i){ return '/media/calendar/mock/pair-' + (i < 9 ? '0' : '') + (i + 1) + '.webp'; }
+    function show(i){
+      var next = (i + n) % n;
+      if (busy || next === page) return;
+      busy = true;
+      B.onload = function(){
+        B.onload = null;
+        B.alt = 'Настільні календарі A5 і «Євро», ' + labels[next].toLowerCase(); A.alt = '';
+        B.setAttribute('aria-hidden', 'false'); A.setAttribute('aria-hidden', 'true');
+        B.classList.add('on'); A.classList.remove('on');
+        var t = A; A = B; B = t;
+        cap.textContent = labels[next]; page = next;
+        setTimeout(function(){ busy = false; }, 520);
+        new Image().src = file((next + 1) % n);
+      };
+      B.src = file(next);
+    }
+    function stopAuto(){ auto = false; clearInterval(timer); }
+    $('desk-nx').addEventListener('click', function(){ stopAuto(); show(page + 1); });
+    $('desk-pv').addEventListener('click', function(){ stopAuto(); show(page - 1); });
+    var sx = null, stage = desk.querySelector('.cl-stage');
+    stage.addEventListener('touchstart', function(e){ sx = e.touches[0].clientX; }, { passive: true });
+    stage.addEventListener('touchend', function(e){
+      if (sx == null) return;
+      var dx = e.changedTouches[0].clientX - sx; sx = null;
+      if (Math.abs(dx) > 40){ stopAuto(); show(page + (dx < 0 ? 1 : -1)); }
+    });
+    if ('IntersectionObserver' in window){
+      new IntersectionObserver(function(es){ seen = es[0].isIntersecting; }, { threshold: .4 }).observe(stage);
+    } else seen = true;
+    new Image().src = file(1);
+    if (auto) timer = setInterval(function(){ if (auto && seen && !document.hidden) show(page + 1); }, 3400);
+  })();
 })();
