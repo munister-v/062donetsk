@@ -204,3 +204,30 @@
 @media (min-width:900px){.ep-head{grid-template-columns:minmax(0,1fr) auto}}
 .ep-lead{max-width:30ch}
 @media (min-width:1000px){.ep-title{white-space:nowrap;font-size:clamp(40px,4.3vw,62px)}}
+
+/* ── адаптив: планшет і телефон ── */
+.ep-pill{white-space:nowrap}
+@media (min-width:700px) and (max-width:899px){
+  .ep-nav{justify-content:space-around}
+  .ep-head{grid-template-columns:minmax(0,1fr) minmax(0,26ch);align-items:end}
+  .ep-lead{justify-self:end;text-align:right}
+  .ep .cl-card{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:var(--s5)}
+  .ep .cl-pages,.ep .cl-pages.cl-p{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media (max-width:699px){
+  .ep-hero{padding-top:var(--s5)}
+  .ep-head{padding-top:var(--s4);padding-bottom:var(--s4);margin-bottom:var(--s5)}
+  .ep-title{font-size:clamp(30px,9vw,40px)}
+  .ep-lead{font-size:14px}
+  .ep-buy{gap:var(--s4)}
+  .ep-acts{display:grid;grid-template-columns:1fr;gap:var(--s2)}
+  .ep-acts .ep-pill{width:100%;min-height:48px}
+  .ep .cl-desk-ctl{gap:var(--s3)}
+  .ep .cl-arr{width:44px;height:44px}
+  .ep .cl-acts{display:grid;grid-template-columns:1fr 1fr;gap:var(--s2)}
+  .ep .cl-acts .pill{width:100%;padding:0 12px;letter-spacing:.12em}
+  .ep .bk-sec#sponsors .pill{min-height:44px;display:inline-flex;align-items:center}
+}
+@media (max-width:380px){
+  .ep .cl-acts{grid-template-columns:1fr}
+}
