@@ -245,7 +245,7 @@
     var desk = $('desk'); if (!desk) return;
     var A = $('desk-a'), B = $('desk-b'), cap = $('desk-cap');
     var labels = $$('#pan-a5 button').slice(0, 13).map(function(b){ return b.dataset.l; });
-    var n = labels.length, page = 0, busy = false, timer = 0, seen = false;
+    var n = labels.length, page = 2, busy = false, timer = 0, seen = false;
     var auto = !(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
     /* на телефоні квадратні кадри, на ширшому екрані широкі; перший кадр обирає <picture> */
     var kind = window.matchMedia && matchMedia('(max-width:699px)').matches ? 'pair' : 'wide';
@@ -281,7 +281,7 @@
     if ('IntersectionObserver' in window){
       new IntersectionObserver(function(es){ seen = es[0].isIntersecting; }, { threshold: .4 }).observe(stage);
     } else seen = true;
-    new Image().src = file(1);
+    new Image().src = file(page + 1); /* заставка: лютий */
     if (auto) timer = setInterval(function(){ if (auto && seen && !document.hidden) show(page + 1); }, 3400);
   })();
 })();
