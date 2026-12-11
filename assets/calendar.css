@@ -199,3 +199,8 @@
 .ep-head{padding-left:0;padding-right:0;width:calc(100% - 2 * clamp(20px,4vw,48px));max-width:calc(var(--wrapw) - 2 * clamp(20px,4vw,48px))}
 .ep .ep-title{margin-top:0}
 .ep .cl-body h3{margin-top:0}
+/* тепла студія: фон під кадром у тон столу, заголовок в один рядок на широкому екрані */
+.ep .cl-stage,.ep .cl-shot.cl-mock{background:#B29D84}
+@media (min-width:900px){.ep-head{grid-template-columns:minmax(0,1fr) auto}}
+.ep-lead{max-width:30ch}
+@media (min-width:1000px){.ep-title{white-space:nowrap;font-size:clamp(40px,4.3vw,62px)}}
