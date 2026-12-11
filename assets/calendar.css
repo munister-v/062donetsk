@@ -197,3 +197,5 @@
   .ep-acts .ep-pill{flex:1}
 }
 .ep-head{padding-left:0;padding-right:0;width:calc(100% - 2 * clamp(20px,4vw,48px));max-width:calc(var(--wrapw) - 2 * clamp(20px,4vw,48px))}
+.ep .ep-title{margin-top:0}
+.ep .cl-body h3{margin-top:0}
